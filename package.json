@@ -2,12 +2,24 @@
 	"name": "@19h47/disclosure-button",
 	"version": "1.2.3",
 	"description": "Disclosure button",
-	"main": "dist/main.js",
+	"type": "module",
+	"main": "./dist/disclosure-button.umd.cjs",
+	"module": "./dist/disclosure-button.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/disclosure-button.js",
+			"require": "./dist/disclosure-button.umd.cjs"
+		}
+	},
+	"files": [
+		"dist"
+	],
 	"scripts": {
-		"prod": "webpack --mode=production --config webpack/webpack.config.js",
-		"dev": "webpack --mode=development --config webpack/webpack.config.js",
-		"release": "pnpm prod && pnpm publish --access public",
-		"start": "webpack serve --config webpack/webpack.config.js --mode=development"
+		"dev": "vite",
+		"build": "vite build && tsc && vite build --config vite.config.docs.js",
+		"release": "pnpm build && pnpm publish --access public"
 	},
 	"repository": {
 		"type": "git",
@@ -25,24 +37,10 @@
 	"homepage": "https://github.com/19h47/19h47-disclosure-button#readme",
 	"devDependencies": {
 		"@19h47/prettier-config": "^2.0.0",
-		"clean-webpack-plugin": "^4.0.0",
-		"eslint": "^9.8.0",
-		"eslint-config-airbnb-base": "^15.0.0",
-		"eslint-config-prettier": "^9.1.0",
-		"eslint-import-resolver-webpack": "^0.13.8",
-		"eslint-plugin-import": "^2.29.1",
-		"eslint-webpack-plugin": "^4.2.0",
-		"html-webpack-plugin": "5.6.0",
-		"prettier": "^3.3.2",
-		"ts-loader": "^9.5.1",
-		"typescript": "^5.5.4",
-		"webpack": "^5.92.1",
-		"webpack-cli": "^5.1.4",
-		"webpack-dev-server": "^5.0.4",
-		"webpack-format-messages": "^3.0.1",
-		"webpack-merge": "^6.0.1",
-		"webpack-notifier": "^1.14.0"
+		"prettier": "^3.10.3",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.4"
 	},
-	"dependencies": {},
+	"prettier": "@19h47/prettier-config",
 	"packageManager": "pnpm@12.8.1"
 }

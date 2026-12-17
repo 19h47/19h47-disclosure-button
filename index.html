@@ -11,10 +11,11 @@
 
 
 
-	<script src="./main.js"></script>
-	<script>
+	<script type="module">
+		import DisclosureButton from './lib/index.ts';
+
 		const $element = document.querySelector('.js-disclosure-button');
-		const disclosureButton = new DisclosureButton.default($element);
+		const disclosureButton = new DisclosureButton($element);
 
 		disclosureButton.init();
 	</script>
